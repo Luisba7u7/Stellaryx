@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import {schemaLogin} from '../schemas/shemasLogin'
+import { schemaLogin } from '../schemas/shemasLogin'
 import { zodResolver } from '@hookform/resolvers/zod';
+import './LoginPages.css';
 
 export function LoginPages() {
   const navigate = useNavigate();
@@ -27,9 +28,10 @@ export function LoginPages() {
   }
 
   return (
-    <div>
-      <form onSubmit={handleSubmit(submit)}>
-        <span>ACCESO A STELLARYX</span>
+    <main className="auth-page">
+    <div className="auth-form-wrap">
+      <form className="auth-form" onSubmit={handleSubmit(submit)}>
+        <span className="eyebrow">ACCESO A STELLARYX</span>
         <h2>Iniciar sesión</h2>
         <p>Entra a tu cuenta para ver tus favoritos y seguimientos.</p>
 
@@ -41,7 +43,7 @@ export function LoginPages() {
             placeholder="tu@correo.com"
             autoComplete="email"
           />
-          {errors.email && <small>{errors.email.message}</small>}
+          {errors.email && <small className="field-error">{errors.email.message}</small>}
         </label>
 
         <label>
@@ -52,15 +54,20 @@ export function LoginPages() {
             placeholder="Tu contraseña"
             autoComplete="current-password"
           />
-          {errors.password && <small>{errors.password.message}</small>}
+          {errors.password && <small className="field-error">{errors.password.message}</small>}
         </label>
 
-        {message && <p>{message}</p>}
+        {message && <p className="inline-error">{message}</p>}
 
-        <button>{isSubmitting ? "Entrando..." : "Iniciar sesión"}</button>
-        <Link to="/registrar">¿Aún no tienes cuenta? Regístrate</Link>
+        <button disabled={isSubmitting} className="primary-button auth-submit">
+            {isSubmitting ? "Entrando..." : "Iniciar sesión"}
+        </button>
+        <Link className="auth-mode-toggle" to="/registrar">
+          ¿Aún no tienes cuenta? Regístrate
+        </Link>
       </form>
     </div>
+    </main>
   );
 }
 

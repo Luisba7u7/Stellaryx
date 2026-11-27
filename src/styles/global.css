@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans',sans-serif;
+  color: #eaf0ff;
+  background: #070e1b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --bg: #070e1b;
+  --panel: #0c1628;
+  --panel-soft: #101d33;
+  --line: rgba(150,177,227,.12);
+  --muted: #8998b5;
+  --blue: #58a5ff;
+  --cyan: #69d5f0;
+  --green: #5be0b0;
+  --purple: #9a8cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 65% -25%,rgba(30,83,158,.18),transparent 45%),var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@keyframes spin {
+
+to {
+  transform: rotate(360deg);
+}
+}
+
+
+@media(max-width:440px) {
+
+.content-section {
+  margin-bottom: 45px;
+}
+}
+
+:root {
+
+  --stellaryx-auth-image: radial-gradient(
+    ellipse at 68% 42%,
+    #203e6e 0,
+    #101a31 38%,
+    #09111f 78%
+  );
+}

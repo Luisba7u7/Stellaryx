@@ -1,13 +1,15 @@
-import LoginPages from './features/auth/pages/LoginPages'
-import './App.css'
+import { LoginPages } from "./features/auth/pages/LoginPages";
+import { RegisterPages } from "./features/auth/pages/RegisterPages";
+import "./App.css";
+import { Route, Routes } from "react-router-dom";
 
-function App() {
-
+export default function App() {
   return (
-    <>
-      <LoginPages/>
-    </>
-  )
+    <Routes>
+      <Route>
+        <Route path="/registrar" element={<RegisterPages />} />
+        <Route path="/iniciar-sesion" element={<LoginPages />} />
+      </Route>
+    </Routes>
+  );
 }
-
-export default App

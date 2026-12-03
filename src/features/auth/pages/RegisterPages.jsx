@@ -2,7 +2,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { schemaRegister } from "../schemas/schemasRegister"
+import { AuthPanel } from "../../../shared/components/AuthPanel.jsx";
+import { schemaRegister } from "../schemas/schemasRegister";
 
 export function RegisterPages() {
   const navigate = useNavigate;
@@ -19,7 +20,7 @@ export function RegisterPages() {
     setBusy(true);
 
     try {
-      const result = null// = //await registerUser(values);
+      const result = null; // = //await registerUser(values);
 
       if (!result.session) {
         setMessage(
@@ -37,6 +38,13 @@ export function RegisterPages() {
 
   return (
     <main>
+      <AuthPanel eyebrow="HAY TODO UN UNIVERSO">
+        <h1>
+          Tu próxima gran historia empieza <span>mirando hacia arriba.</span>
+        </h1>
+        <p>Guarda tus descubrimientos favoritos y sigue explorando.</p>
+      </AuthPanel>
+
       <div className="auth-form-wrap">
         <form className="auth-form" onSubmit={handleSubmit(submit)}>
           <span className="eyebrow">ÚNETE A STELLARYX</span>

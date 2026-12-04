@@ -1,26 +1,24 @@
 import { useEffect, useState } from "react";
 
-export function useAsync(fetcher, dependencies = []) {
-  const [state, setState] = useState({
+export function useAsync(fetcher) {
+  const [result, setResult] = useState({
+    source: null,
     data: null,
-    loading: true,
     error: "",
   });
 
   useEffect(() => {
     let active = true;
 
-    setState({ data: null, loading: true, error: "" });
-
     fetcher()
       .then((data) => {
-        if (active) setState({ data, loading: false, error: "" });
+        if (active) setResult({ source: fetcher, data, error: "" });
       })
       .catch((error) => {
         if (active) {
-          setState({
+          setResult({
+            source: fetcher,
             data: null,
-            loading: false,
             error: error.message || "No se pudieron cargar los datos",
           });
         }
@@ -29,7 +27,13 @@ export function useAsync(fetcher, dependencies = []) {
       return () => {
         active = false;
       }
-  }, dependencies);
+  }, [fetcher]);
 
-  return state;
+  const settled = result.source === fetcher;
+
+  return {
+    data: settled ? result.data : null,
+    error: settled ? result.error : "",
+    loading: !settled
+  };
 }

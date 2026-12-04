@@ -3,7 +3,7 @@ import { useAsync } from '../hooks/useAsync.js'
 import { getApod } from '../utils/api/apod.js'
 
 export function AuthPanel({ eyebrow, children }){
-    const { data: apod } = useAsync(getApod, []);
+    const { data: apod } = useAsync(getApod);
     const backgroundStyle = apod?.image
       ? { '--stellaryx-auth-image': `url("${apod.image}")` }
       : undefined;

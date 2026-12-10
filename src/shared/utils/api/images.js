@@ -1,12 +1,12 @@
-import { cachedRequest } from "./cache.js";
-import { getJson } from "./http.js";
+import { cachedRequests } from "./cache.js";
+import { getJson } from "./fetchHtpp";
 
 const NASA_IMAGES_URL = "https://images-api.nasa.gov/search";
 
 export function searchImages(query = "space") {
   const normalizedQuery = query.trim().toLowerCase();
 
-  return cachedRequest(`nasa-images:${normalizedQuery}`, async () => {
+  return cachedRequests(`nasa-images:${normalizedQuery}`, async () => {
     const url = new URL(NASA_IMAGES_URL);
     url.searchParams.set("q", query);
     url.searchParams.set("media_type", "image");

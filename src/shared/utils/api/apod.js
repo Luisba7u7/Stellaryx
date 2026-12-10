@@ -1,10 +1,10 @@
-import { cachedRequest } from "./cache.js";
+import { cachedRequests } from "./cache.js";
 import { getJson } from "./fetchHtpp";
 
 const APOD_URL = "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
 
 export async function getApod() {
-  return cachedRequest("nasa-apod-today", async () => {
+  return cachedRequests("nasa-apod-today", async () => {
     const response = await getJson(APOD_URL);
     const data = (Array.isArray(response) ? response[0] : response) || {};
     const imageFromHtml = data.basic_html?.match(

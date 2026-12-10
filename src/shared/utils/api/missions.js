@@ -1,10 +1,10 @@
-import { cachedRequest } from "./cache.js"
-import { getJson } from './http.js';
+import { cachedRequests } from "./cache.js"
+import { getJson } from "./fetchHtpp";
 
 const UPCOMING_MISSIONS_URL = "https://ll.thespacedevs.com/2.3.0/mission_patches/?limit=20mode=detailed";
 
 export function getMissions() {
-    return cachedRequest('featured-missions', async () => {
+    return cachedRequests('featured-missions', async () => {
         const response = await getJson(UPCOMING_MISSIONS_URL);
 
         return (response.results || []).map(mission => ({

@@ -1,11 +1,11 @@
-import { cachedRequest } from "./cache.js";
+import { cachedRequests } from "./cache.js";
 import { getJson } from "./fetchHtpp.js";
 
 const LAUNCHES_URL =
   "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=24&mode=detailed";
 
 export async function getLaunches() {
-  return cachedRequest("upcoming-launches", async () => {
+  return cachedRequests("upcoming-launches", async () => {
     const response = await getJson(LAUNCHES_URL);
 
     return (response.result || []).map((launch) => ({

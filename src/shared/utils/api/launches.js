@@ -7,8 +7,7 @@ const LAUNCHES_URL =
 export async function getLaunches() {
   return cachedRequests("upcoming-launches", async () => {
     const response = await getJson(LAUNCHES_URL);
-
-    return (response.result || []).map((launch) => ({
+    return (response.results || []).map((launch) => ({
       id: launch.id,
       type: "launch",
       title: launch.name,

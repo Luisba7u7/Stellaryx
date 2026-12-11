@@ -13,7 +13,6 @@ export function searchImages(query = "space") {
     url.searchParams.set("page_size", "30");
 
     const response = await getJson(url.toString());
-
     return (response.collection?.items || [])
       .map((item) => {
         const details = item.data?.[0] || {};

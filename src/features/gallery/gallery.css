@@ -1,0 +1,56 @@
+.gallery-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #e7efff;
+  font-size: 10px;
+}
+
+.gallery-search input::placeholder {
+  color: #6e7d98;
+}
+
+.gallery-search {
+  height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 22px 0 14px;
+  padding: 0 7px 0 14px;
+  border: 1px solid rgba(137,168,219,.19);
+  border-radius: 9px;
+  background: rgba(14,26,45,.85);
+  color: #86a0c6;
+}
+
+.gallery-search .primary-button {
+  min-height: 33px;
+}
+
+.gallery-tabs {
+  margin-bottom: 22px;
+}
+
+@media(max-width:760px) {
+
+.gallery-search {
+  height: 43px;
+}
+}
+
+@media(max-width:760px) {
+
+.gallery-tabs {
+  margin-top: 4px;
+}
+}
+
+.gallery-search input {
+  font-size: 14px;
+}
+
+.gallery-search {
+  height: 58px;
+}

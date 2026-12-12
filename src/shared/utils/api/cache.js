@@ -1,5 +1,5 @@
 const requests = new Map();
-
+console.log(requests)
 export function cachedRequests(key, fetcher) {
     if(!requests.has(key)){
         const request = fetcher().catch(error => {

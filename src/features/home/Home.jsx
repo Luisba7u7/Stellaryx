@@ -41,7 +41,7 @@ export function Home() {
 
   function search(event) {
     event.preventDefault();
-    const term = query.trim;
+    const term = query.trim();
     if (!term) return;
     navigate("/galeria", { state: { query: term } });
   }

@@ -67,8 +67,7 @@ export function Missions() {
         error={loadError || error}
         empty={!loading && !loadError && !missions?.length}
       />
-
-      {console.log(data)}
+      
       
       <div className="card-grid">
         {missions?.map((mission) => {

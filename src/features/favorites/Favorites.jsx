@@ -36,7 +36,7 @@ export function Favorites() {
       collection.set(key, {
         ...currentItem,
         ...reference,
-        title: reference.tittle || currentItem.title || fallbackTitle,
+        title: reference.title || currentItem.title || fallbackTitle,
         image: reference.image || currentItem.image || "",
         description: reference.description || currentItem.description,
         isFollowed: true,

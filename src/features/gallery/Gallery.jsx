@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import "./Gallery.css";
+import "./gallery.css";
 import { useLocation, useOutletContext } from "react-router-dom";
 import { Search } from "lucide-react";
 import { LoadState } from "../../shared/components/LoadState.jsx";

@@ -11,7 +11,8 @@
   color: #eef4ff;
 }
 
-.not-found-stars {
+.not-found-stars,
+.not-found-starts {
   position: absolute;
   z-index: -2;
   inset: 0;
@@ -78,7 +79,8 @@
   padding: 42px 0 70px;
 }
 
-.not-found-illustration {
+.not-found-illustration,
+.not-found-ilustration {
   aspect-ratio: 1;
   position: relative;
   display: grid;
@@ -247,7 +249,8 @@
     padding: 20px 0 55px;
   }
 
-  .not-found-illustration {
+  .not-found-illustration,
+  .not-found-ilustration {
     width: min(100%, 390px);
     margin: 0 auto -15px;
   }

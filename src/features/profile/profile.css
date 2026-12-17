@@ -208,3 +208,62 @@
   height: 56px;
   font-size: 16px;
 }
+
+@media (max-width: 760px) {
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .profile-panel {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .profile-panel h2 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-panel > p,
+  .profile-stat span,
+  .account-row p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-stat {
+    min-height: 54px;
+  }
+
+  .profile-stat strong {
+    flex: 0 0 auto;
+    font-size: 18px;
+  }
+
+  .profile-form label {
+    font-size: 13px;
+  }
+
+  .profile-form input {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .account-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-panel {
+    padding: 16px;
+  }
+
+  .profile-stat {
+    gap: 8px;
+  }
+}

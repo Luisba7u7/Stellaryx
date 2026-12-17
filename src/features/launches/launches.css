@@ -222,3 +222,94 @@
 .launch-details {
   font-size: 13px;
 }
+
+@media (max-width: 760px) {
+  .launch-row {
+    min-width: 0;
+    display: grid;
+    grid-template-areas:
+      "image copy"
+      "actions actions";
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .launch-row-image {
+    grid-area: image;
+    width: 72px;
+    height: 72px;
+  }
+
+  .launch-row-copy {
+    grid-area: copy;
+  }
+
+  .launch-row-copy h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .launch-details {
+    display: grid;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .launch-details span {
+    min-width: 0;
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  .launch-row-actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding-top: 2px;
+  }
+
+  .launch-row-actions .status-pill {
+    max-width: 65%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+  }
+
+  .launch-row-actions .follow-link {
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .launch-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .launch-row-image {
+    width: 58px;
+    height: 64px;
+  }
+
+  .launch-row-copy h3 {
+    font-size: 14px;
+  }
+
+  .launch-details {
+    font-size: 10px;
+  }
+}

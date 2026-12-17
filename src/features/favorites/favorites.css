@@ -30,3 +30,14 @@
   border-color: rgba(132, 190, 255, 0.45);
   color: #d7e9ff;
 }
+
+@media (max-width: 540px) {
+  .saved-card {
+    min-width: 0;
+  }
+
+  .saved-follow-action {
+    width: 100%;
+    min-height: 44px;
+  }
+}

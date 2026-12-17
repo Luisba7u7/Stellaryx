@@ -54,3 +54,46 @@
 .gallery-search {
   height: 58px;
 }
+
+@media (max-width: 760px) {
+  .gallery-search {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 0 7px 0 11px;
+  }
+
+  .gallery-search input {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .gallery-search .primary-button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .gallery-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 360px) {
+  .gallery-search {
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .gallery-search .primary-button {
+    padding: 0 9px;
+  }
+}

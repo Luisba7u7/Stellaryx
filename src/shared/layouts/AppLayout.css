@@ -910,3 +910,60 @@
 .app-shell {
   min-height: 100vh;
 }
+
+@media (max-width: 760px) {
+  .main-area {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .topbar {
+    height: 62px;
+    padding: 0 16px;
+  }
+
+  .page-content {
+    min-width: 0;
+    padding: 24px 18px calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-right: max(6px, env(safe-area-inset-right));
+    padding-bottom: calc(7px + env(safe-area-inset-bottom));
+    padding-left: max(6px, env(safe-area-inset-left));
+  }
+
+  .mobile-nav-link {
+    min-width: 0;
+    min-height: 48px;
+    padding: 3px 1px;
+    gap: 3px;
+    font-size: clamp(7px, 2.1vw, 9px);
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .mobile-nav-link span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .page-content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .mobile-nav-link svg {
+    width: 17px;
+    height: 17px;
+  }
+}

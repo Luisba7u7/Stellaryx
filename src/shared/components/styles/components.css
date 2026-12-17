@@ -896,3 +896,106 @@
 .content-section {
   margin: 0 0 39px;
 }
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .section-heading h1,
+  .section-heading h2 {
+    font-size: clamp(21px, 5.5vw, 28px);
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  .section-heading > .text-link {
+    margin: 0;
+    white-space: normal;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbar .filter-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+  }
+
+  .toolbar .search-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filter-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-tabs button,
+  .filter-tabs span {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .image-button {
+    height: clamp(170px, 55vw, 235px);
+  }
+
+  .media-info {
+    padding: 15px;
+  }
+
+  .media-info h3 {
+    font-size: 16px;
+  }
+
+  .media-info p {
+    height: auto;
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  .media-meta {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .section-heading {
+    margin-bottom: 15px;
+  }
+
+  .section-heading h1,
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .primary-button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthPanel } from "../../../shared/components/AuthPanel.jsx";
 import { schemaRegister } from "../schemas/schemasRegister";
+import "./LoginPages.css";
 
 export function RegisterPages() {
   const navigate = useNavigate;
@@ -37,7 +38,7 @@ export function RegisterPages() {
   }
 
   return (
-    <main>
+    <main className="auth-page">
       <AuthPanel eyebrow="HAY TODO UN UNIVERSO">
         <h1>
           Tu próxima gran historia empieza <span>mirando hacia arriba.</span>

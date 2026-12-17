@@ -3,11 +3,12 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthPanel } from "../../../shared/components/AuthPanel.jsx";
+import { registerUser } from "../../../shared/utils/data.js";
 import { schemaRegister } from "../schemas/schemasRegister";
 import "./LoginPages.css";
 
 export function RegisterPages() {
-  const navigate = useNavigate;
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const {
@@ -16,20 +17,20 @@ export function RegisterPages() {
     formState: { errors },
   } = useForm({ resolver: zodResolver(schemaRegister) });
 
-  async function submit() {
+  async function submit(values) {
     setMessage("");
     setBusy(true);
 
     try {
-      const result = null; // = //await registerUser(values);
+      const result = await registerUser(values);
 
       if (!result.session) {
         setMessage(
-          "Cuenta creada. Revisa tu correo para confirmar la dirección y despues inicia sesión.",
+          "Cuenta creada. Revisa tu correo para confirmar la dirección y después inicia sesión.",
         );
         return;
       }
-      navigate("/perfil");
+      navigate("/perfil", { replace: true });
     } catch (error) {
       setMessage(error.message || "No se pudo completar la solicitud.");
     } finally {

@@ -14,6 +14,7 @@ export function RegisterPages() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({ resolver: zodResolver(schemaRegister) });
 
@@ -25,6 +26,7 @@ export function RegisterPages() {
       const result = await registerUser(values);
 
       if (!result.session) {
+        reset();
         setMessage(
           "Cuenta creada. Revisa tu correo para confirmar la dirección y después inicia sesión.",
         );
